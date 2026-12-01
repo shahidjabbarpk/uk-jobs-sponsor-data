@@ -33,3 +33,6 @@ jobs:
           git add data/sponsors
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           DATE=$(node -e "console.log(require('./data/sponsors/meta.json').registerDate)")
+          git commit -m "sponsor register: $DATE"
+          git pull --rebase -X theirs origin main
+          git push
