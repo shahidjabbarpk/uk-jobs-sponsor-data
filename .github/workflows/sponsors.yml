@@ -1,0 +1,35 @@
+name: UK sponsor register (daily)
+
+# The Home Office register (about 11 MB CSV) is too big for the free Worker (10 ms CPU), so this free
+# GitHub Actions job builds small JSON shards in data/sponsors/ and the Worker reads only the one it needs.
+# This repo is PUBLIC so the app server can read raw.githubusercontent.com. Builder: scripts/ (bundled from the private app repo).
+on:
+  schedule:
+    - cron: "30 6 * * *"   # 06:30 UTC every day (07:30 UK summer time); GOV.UK updates most working days
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sponsors
+  cancel-in-progress: false
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      # no npm install: the builder only uses fetch + node:fs
+      - run: node scripts/build-sponsors.mjs
+      - name: Commit changed shards
+        run: |
+          git config user.name "ukjobs-sponsor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/sponsors
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          DATE=$(node -e "console.log(require('./data/sponsors/meta.json').registerDate)")
