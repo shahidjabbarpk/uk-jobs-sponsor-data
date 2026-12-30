@@ -1,10 +1,10 @@
 {
- "csvUrl": "https://assets.publishing.service.gov.uk/media/6b337333934ae15314df8ded/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-29.csv",
- "registerDate": "2026-12-29",
- "sponsors": 134759,
- "csvRows": 142498,
- "shards": 10620,
- "builtAt": "2026-12-29T15:18:51.765Z",
+ "csvUrl": "https://assets.publishing.service.gov.uk/media/6b34e6eb1825cd19aaf70fbf/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-30.csv",
+ "registerDate": "2026-12-30",
+ "sponsors": 134596,
+ "csvRows": 142319,
+ "shards": 10617,
+ "builtAt": "2026-12-30T14:37:06.548Z",
  "licence": "Open Government Licence v3.0",
  "source": "https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers"
 }
